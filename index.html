@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$HOODMAS · Santa from the hood</title>
+<meta name="description" content="The HOODMAS. Santa from the hood. Christmas with a twist. Launched on MEME FACTORY, on Solana.">
+<meta property="og:title" content="$HOODMAS · Santa from the hood">
+<meta property="og:image" content="hero.jpg">
+<meta property="og:description" content="Christmas with a twist. Launched on MEME FACTORY, on Solana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, premium, cinematic; a launch page that looks like a serious brand
+   IDEA: a luxury holiday campaign shot at night: dark frame, the art does the talking, gold detailing
+   PICTURE: full-bleed Santa art, Cadillac shot in the story, soft snow over everything
+   COLOUR and TYPE: near-black, deep Santa red, champagne gold, snow white; Bebas Neue + Inter
+   LAYOUT: nav, hero with launch pill + stats bar, story, feature grid, launchpad card, CA + steps, final CTA, footer */
+:root{color-scheme:dark;--bg:#09090b;--bg2:#0f0f12;--card:#ffffff08;--line:#ffffff14;--line2:#ffffff24;--ink:#f7f4ef;--mute:#a9a4ab;--red:#d7192b;--red2:#ff3347;--gold:#e8c27a;--gold2:#f5dca8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:.95;margin:0 0 .4em;letter-spacing:.5px}
+h2{font-size:clamp(44px,6vw,76px)}
+h3{font-size:28px;letter-spacing:.8px}
+p{margin:0 0 1em;max-width:60ch}
+.wrap{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.band{position:relative;padding:clamp(72px,9vw,130px) max(5vw,18px)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--gold);margin-bottom:14px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+.muted{color:var(--mute)}
+.grad{background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+#snow{position:fixed;inset:0;pointer-events:none;z-index:40}
+#snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);background:#fff;border-radius:50%;opacity:var(--o);filter:blur(var(--b));animation:fall var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes fall{to{transform:translate(var(--x),105vh)}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:20px;padding:14px max(5vw,18px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:#09090bd9;backdrop-filter:blur(14px);border-color:var(--line)}
+.logo{font:400 28px 'Bebas Neue',sans-serif;letter-spacing:1px;text-decoration:none}
+.logo b{color:var(--red2);font-weight:400}
+.links{display:flex;gap:28px;margin-left:auto}
+.links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--mute);transition:color .2s}
+.links a:hover{color:var(--ink)}
+@media(max-width:1000px) and (min-width:821px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;color:var(--ink);background:#ffffff0d;border:1px solid var(--line2);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);background:#ffffff17;border-color:#ffffff40}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.primary{background:linear-gradient(180deg,var(--red2),var(--red));border-color:#ff5a6b55;box-shadow:0 10px 30px -10px #d7192baa,inset 0 1px 0 #ffffff40}
+.btn.primary:hover{box-shadow:0 16px 40px -10px #d7192bcc,inset 0 1px 0 #ffffff40}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1408;border-color:transparent}
+.btn.soon{opacity:.45;pointer-events:none}
+.btn svg{width:18px;height:18px}
+nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;background:#000 url(hero.jpg) center 28%/cover no-repeat;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09090b99 0,#09090b00 22%,#09090b00 45%,#09090be6 82%,var(--bg) 100%),linear-gradient(90deg,#09090bf0 0,#09090b99 32%,#09090b00 62%)}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:120px max(5vw,18px) 40px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:#09090bb3;border:1px solid #e8c27a55;backdrop-filter:blur(10px);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s}
+.pill:hover{border-color:var(--gold)}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin:0 4px}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #3ddc84;animation:ping 1.8s ease-out infinite}
+@keyframes ping{to{transform:scale(2.2);opacity:0}}
+.pill b{color:var(--gold);font-weight:700}
+.hero h1{font-size:clamp(72px,11vw,150px);margin:22px 0 8px;line-height:.86}
+.hero h1 .w{color:var(--ink)}.hero h1 .w.hood{color:var(--red2)}
+.lead{font-size:clamp(17px,1.8vw,20px);color:#dcd7d3;max-width:34ch;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stats{margin-top:clamp(40px,6vw,70px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{position:relative;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:16px;text-decoration:none;overflow:hidden;
+  background:linear-gradient(160deg,#ffffff12,#ffffff04 60%),#0b0b0dcc;backdrop-filter:blur(14px);border:1px solid #ffffff1f;box-shadow:inset 0 1px 0 #ffffff1a,0 20px 40px -20px #000}
+.stat::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent)}
+.stat::after{content:"";position:absolute;width:120px;height:120px;right:-40px;top:-60px;border-radius:50%;background:var(--c);opacity:.14;filter:blur(30px)}
+.stat .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.stat .ic svg{width:22px;height:22px}
+.stat small{display:block;font-size:12px;color:var(--mute);font-weight:500;margin-bottom:1px}
+.stat strong{display:block;font:400 26px/1 'Bebas Neue',sans-serif;letter-spacing:.8px;color:var(--ink)}
+.stat strong.c{color:var(--c)}
+a.stat{transition:border-color .2s,transform .2s}a.stat:hover{border-color:var(--c);transform:translateY(-2px)}
+.s-red{--c:#ff3347}.s-sol{--c:#9b7bff}.s-gold{--c:#e8c27a}.s-green{--c:#3ddc84}
+@media(max-width:820px){
+  .hero{min-height:0;display:block;background:var(--bg)}
+  .hero::before{content:"";display:block;aspect-ratio:1672/941;background:url(hero.jpg) center/cover}
+  .hero::after{top:auto;height:0}
+  .hero .in{padding-top:26px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
+  .stat strong{font-size:24px}
+}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;background:var(--bg2)}
+.marq div{display:inline-block;font:400 22px 'Bebas Neue',sans-serif;letter-spacing:3px;color:#ffffff99;animation:slide 40s linear infinite}
+.marq em{font-style:normal;color:var(--gold);margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* story */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.frame{margin:0;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 80px -30px #000,0 0 0 1px #00000080,0 30px 120px -40px #d7192b66}
+.frame img{display:block;width:100%;height:auto}
+.frame figcaption{padding:14px 18px;background:#0f0f12;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--gold)}
+.story p{font-size:17px;color:#d8d3d6}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.split .frame{order:-1}}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(48px,7vw,80px)}
+.feat{padding:26px;border-radius:16px;background:linear-gradient(180deg,#ffffff0a,#ffffff03);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.feat:hover{border-color:#e8c27a55;transform:translateY(-3px)}
+.feat i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#d7192b1f;border:1px solid #d7192b55;color:var(--red2);font:400 20px 'Bebas Neue',sans-serif;font-style:normal;margin-bottom:18px}
+.feat h3{font-size:24px;margin-bottom:6px}
+.feat p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:960px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
+
+/* launchpad */
+.lp{position:relative;overflow:hidden;border-radius:22px;border:1px solid #e8c27a40;background:radial-gradient(ellipse at 100% 0,#d7192b40,transparent 55%),radial-gradient(ellipse at 0 100%,#e8c27a26,transparent 55%),var(--bg2);padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.lp h2{margin-bottom:.25em}
+.lp ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.lp li{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);font-size:15px}
+.lp li span{color:var(--mute)}
+.lp li strong{font-weight:600;text-align:right}
+@media(max-width:900px){.lp{grid-template-columns:minmax(0,1fr)}}
+
+/* ca + steps */
+.ca{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px;padding:12px 12px 12px 22px;border-radius:14px;background:#ffffff08;border:1px solid var(--line2)}
+.ca small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.ca code{display:block;font:600 clamp(14px,1.6vw,17px)/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;color:var(--gold2)}
+.ca>div{flex:1 1 280px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;counter-reset:s}
+.step{padding:26px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font:400 40px/1 'Bebas Neue',sans-serif;color:transparent;-webkit-text-stroke:1px var(--gold);margin-bottom:16px}
+.step h3{font-size:24px;margin-bottom:6px}
+.step p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+
+/* headline entrance */
+.hl .w{display:inline-block;opacity:0;transform:translateY(60%) skewY(6deg);filter:blur(14px);animation:wIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hl .w:nth-child(1){animation-delay:.25s}.hl .w:nth-child(2){animation-delay:.4s}.hl .w:nth-child(4){animation-delay:.6s}
+.hl .hood{position:relative;color:var(--red2);animation:wIn .9s cubic-bezier(.2,.8,.2,1) .85s forwards,glow 3.5s ease-in-out 2.2s infinite}
+@keyframes wIn{to{opacity:1;transform:none;filter:none}}
+@keyframes glow{0%,100%{text-shadow:0 0 0 #ff334700}50%{text-shadow:0 0 28px #ff3347aa,0 0 60px #ff334755}}
+.swipe{position:absolute;left:0;right:.25em;bottom:.04em;height:.07em;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transform:scaleX(0);transform-origin:left;animation:sw .7s cubic-bezier(.7,0,.2,1) 1.45s forwards}
+@keyframes sw{to{transform:scaleX(1)}}
+.intro{opacity:0;transform:translateY(18px);animation:fadeUp .8s ease var(--d) forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.hero{animation:zoom 2.2s ease-out both}
+@keyframes zoom{from{background-size:auto 115%}}
+@media(max-width:820px){.hero{animation:none}}
+
+/* crew band */
+.crew{position:relative;min-height:min(88vh,860px);display:grid;align-items:end;text-align:center;background:#000 url(crew.jpg) center 30%/cover no-repeat;padding:0 max(5vw,18px)}
+.crew::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,#09090b00 22%,#09090b00 50%,#09090bf2 88%,var(--bg))}
+.crew .wrap{padding-bottom:clamp(56px,8vw,100px)}
+.crew p{margin-inline:auto;font-size:18px;color:#e3dedb}
+.crew .row{justify-content:center}
+@media(max-width:820px){.crew{min-height:0;display:block;background:var(--bg);padding:0}.crew::before{content:"";display:block;aspect-ratio:1671/941;background:url(crew.jpg) center/cover}.crew::after{display:none}.crew .wrap{padding:36px max(5vw,18px) 64px}}
+
+/* final */
+.final{text-align:center;background:linear-gradient(180deg,var(--bg),#09090bb3 40%,#09090bb3 60%,var(--bg)),url(ride.jpg) center 45%/cover}
+.final p{margin-inline:auto;font-size:18px;color:#dcd7d3}
+.final .row{justify-content:center}
+
+footer{padding:40px max(5vw,18px) 52px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
+footer p{margin:0;max-width:70ch}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);padding:12px 20px;border-radius:10px;background:var(--ink);color:#111;font-weight:600;transition:transform .25s;z-index:50;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.intro,.hl .w{opacity:1;transform:none;filter:none}.swipe{transform:none}#snow{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a class="logo" href="#top">$HOOD<b>MAS</b></a>
+  <div class="links">
+    <a href="#story">Story</a>
+    <a href="#launchpad">Launchpad</a>
+    <a href="#buy">How to buy</a>
+    <a href="#community">Community</a>
+  </div>
+  <a class="btn primary" data-link="buy" href="#">Buy $HOODMAS</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="in">
+    <a class="pill intro" style="--d:.1s" data-link="launchpad" href="#"><span class="dot"></span>Live now · Launched on <b>MEME FACTORY</b></a>
+    <h1 class="hl" aria-label="Santa from the hood."><span class="w">Santa</span> <span class="w">from</span><br><span class="w">the</span> <span class="w hood">hood.<i class="swipe"></i></span></h1>
+    <p class="lead intro" style="--d:1.5s">Christmas with a twist. No chimneys, no coal, no rules. Ho Ho Hood.</p>
+    <div class="row intro" style="--d:1.7s">
+      <a class="btn primary" data-link="buy" href="#">Buy on MEME FACTORY
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" data-link="chart" href="#">View chart</a>
+      <a class="btn" data-link="telegram" href="#">Join Telegram</a>
+    </div>
+    <div class="stats intro" style="--d:1.9s">
+      <div class="stat s-red"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 3 5 3.5 5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3"/></svg></span><div><small>Ticker</small><strong class="c">$HOODMAS</strong></div></div>
+      <div class="stat s-sol"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h14l-2 3H4zM4 14h14l2 3H6z"/></svg></span><div><small>Network</small><strong>Solana</strong></div></div>
+      <a class="stat s-gold" data-link="launchpad" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3 2 5 5.5 5 9l-2 3H9l-2-3c0-3.5 2-7 5-9z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 15l-2 4 3-1M15 15l2 4-3-1"/></svg></span><div><small>Launched on</small><strong class="c">MEME FACTORY</strong></div></a>
+      <div class="stat s-green"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><div><small>Status</small><strong class="c">Live now</strong></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="band story" id="story">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="kicker">The story</div>
+      <h2>Santa moved <span class="grad">to the block</span></h2>
+      <p>No more North Pole. No more elves on minimum wage. This year Santa pulled up in a black Cadillac, gold on his neck and a trunk full of gifts.</p>
+      <p>He doesn't check who's naughty or nice. He checks who's holding. $HOODMAS is Christmas with a twist, born on MEME FACTORY and carried by the streets.</p>
+    </div>
+    <figure class="frame reveal"><img src="ride.jpg" alt="Santa from the hood leaning on a black Cadillac full of HOODMAS gifts" width="1672" height="941" loading="lazy"><figcaption>The sleigh got an upgrade.</figcaption></figure>
+  </div>
+  <div class="wrap feats">
+    <div class="feat reveal"><i>01</i><h3>No coal. Only bags.</h3><p>Every holder gets the gift. That's the only list Santa keeps.</p></div>
+    <div class="feat reveal"><i>02</i><h3>Fair launch</h3><p>Launched on a bonding curve on MEME FACTORY. Same entry for everyone.</p></div>
+    <div class="feat reveal"><i>03</i><h3>Community run</h3><p>The hood moves it. Raids, memes and noise from the crew on Telegram.</p></div>
+    <div class="feat reveal"><i>04</i><h3>Built for December</h3><p>The most wonderful time of the year, with a little more drip.</p></div>
+  </div>
+</section>
+
+<section class="band" id="launchpad" style="padding-top:0">
+  <div class="wrap lp reveal">
+    <div>
+      <div class="kicker">Launchpad</div>
+      <h2>Launched on <span class="grad">MEME FACTORY</span></h2>
+      <p class="muted">$HOODMAS went live on MEME FACTORY, the Solana meme launchpad with live charts, factions and Meme Wars. Trade it straight from the launchpad.</p>
+      <div class="row"><a class="btn gold" data-link="buy" href="#">Trade on MEME FACTORY</a></div>
+    </div>
+    <ul>
+      <li><span>Token</span><strong>The HOODMAS</strong></li>
+      <li><span>Ticker</span><strong>$HOODMAS</strong></li>
+      <li><span>Chain</span><strong>Solana</strong></li>
+      <li><span>Launch type</span><strong>Bonding curve</strong></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="buy" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="kicker">How to buy</div>
+    <h2>Get your <span class="grad">$HOODMAS</span></h2>
+    <div class="ca reveal">
+      <div><small>Contract address</small><code id="caText"></code></div>
+      <button class="btn gold" id="copy" type="button">Copy CA</button>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Get a wallet</h3><p>Install Phantom or any Solana wallet. Keep your seed phrase offline.</p></div>
+      <div class="step reveal"><h3>Add SOL</h3><p>Buy SOL on an exchange and send it to your wallet.</p></div>
+      <div class="step reveal"><h3>Open MEME FACTORY</h3><p>Go to Charts and pick $HOODMAS, or paste the contract address.</p></div>
+      <div class="step reveal"><h3>Buy and hold</h3><p>Connect your wallet, choose your amount and confirm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="crew" id="community">
+  <div class="wrap reveal">
+    <div class="kicker">Community</div>
+    <h2>Pull up to the block</h2>
+    <p>Santa's already outside with the crew. Join them, follow the chart and spread the Ho Ho Hood.</p>
+    <div class="row">
+      <a class="btn primary" data-link="telegram" href="#">Telegram</a>
+      <a class="btn" data-link="x" href="#">X</a>
+      <a class="btn" data-link="chart" href="#">DexScreener</a>
+      <a class="btn" data-link="solscan" href="#">Solscan</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><div class="logo">$HOOD<b>MAS</b></div><p>Launched on MEME FACTORY by an independent team.</p></div>
+    <p>© 2026 $HOODMAS. A community memecoin on Solana with no intrinsic value or expectation of financial return. Not financial advice. Crypto is risky, only use money you can afford to lose. DYOR.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+{
+/* ===== EDIT HERE ===== empty value = button hidden as "soon" */
+const CA="FYcQ9i8Rs7b29Yqz3ZMGzCWzpPrvnDNeV122iXtUYdEW";
+const CONFIG={
+  launchpad:"https://meme-factory.site/#charts",
+  buy:"https://meme-factory.site/#charts",
+  telegram:"https://t.me/HOODMASOFFICIAL",
+  x:"",
+  chart:"https://dexscreener.com/solana/"+CA,
+  solscan:"https://solscan.io/token/"+CA
+};
+/* ===================== */
+
+document.querySelectorAll('[data-link]').forEach(a=>{
+  const u=CONFIG[a.dataset.link];
+  if(u){a.href=u;a.target="_blank";a.rel="noopener"}
+  else{a.removeAttribute('href');a.classList.add('soon');a.insertAdjacentText('beforeend',' · soon')}
+});
+
+const caText=document.getElementById('caText'),toast=document.getElementById('toast');
+caText.textContent=CA;
+let tt;const show=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)};
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(CA);show('Contract address copied')}
+  catch(e){const r=document.createRange();r.selectNodeContents(caText);const s=getSelection();s.removeAllRanges();s.addRange(r);show('Selected, copy it manually')}
+});
+
+const w=["Ho Ho Hood","$HOODMAS","Launched on MEME FACTORY","Santa from the hood","Christmas with a twist"];
+const m=w.map(x=>x+'<em>✦</em>').join('');document.getElementById('marq').innerHTML=m+m+m+m;
+
+const nav=document.getElementById('nav'),onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+
+const snow=document.getElementById('snow'),n=innerWidth<600?35:70;
+snow.innerHTML=Array.from({length:n},()=>{
+  const s=(1.5+Math.random()*3.5).toFixed(1),d=(9+Math.random()*14).toFixed(1),dl=(-Math.random()*23).toFixed(1),x=(Math.random()*100-50).toFixed(0),l=(Math.random()*100).toFixed(1),o=(.35+Math.random()*.5).toFixed(2),b=s>4?1:0;
+  return `<i style="left:${l}%;--s:${s}px;--d:${d}s;--dl:${dl}s;--x:${x}px;--o:${o};--b:${b}px"></i>`}).join('');
+}
+</script>
+</body>
+</html>
