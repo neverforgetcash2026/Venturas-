@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$BROKIE · Broke Billionaires</title>
+<meta name="description" content="BROKE BILLIONAIRES ($BROKIE). Millionaire mindset. Homeless wallet. Zero money. Maximum delusion.">
+<meta property="og:title" content="$BROKIE · Broke Billionaires">
+<meta property="og:description" content="Millionaire mindset. Homeless wallet. Zero money. Maximum delusion.">
+<meta property="og:image" content="couch.webp">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: deadpan, self-roasting, loud; every line a joke about being broke
+   IDEA: an underpass HQ: spray-paint on concrete, cardboard signs, burning barrel, overdue bills
+   PICTURE: the project's own art (couch, van, barrel crew, king Pepe) full-bleed and in a gallery
+   COLOUR and TYPE: asphalt black, toxic green, graffiti pink, cardboard brown, chain gold; Anton + Permanent Marker + Inter
+   LAYOUT: hero, tape, HQ, Hall of Poverty, calculator + excuse generator, roadmap, buy, join, footer */
+:root{color-scheme:dark;--bg:#0b0a0e;--bg2:#131118;--card:#1a1720;--ink:#f6f1e7;--mute:#b9b0bd;--green:#8dff2e;--pink:#ff3fbf;--gold:#ffc83a;--board:#c9a06a;--board2:#a8814f;--red:#ff3b3b;--line:#ffffff17}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0 0 .35em;letter-spacing:.5px}
+h2{font-size:clamp(44px,7vw,86px)}
+h3{font-size:26px}
+p{margin:0 0 1em;max-width:60ch}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+.band{position:relative;padding:clamp(64px,8vw,110px) max(5vw,16px)}
+.tag{font-family:'Permanent Marker',cursive;color:var(--green);font-size:20px;margin-bottom:6px;display:inline-block;transform:rotate(-2deg)}
+.g{color:var(--green)}.p{color:var(--pink)}.y{color:var(--gold)}
+.muted{color:var(--mute)}
+.concrete{background:radial-gradient(ellipse at 20% 0,#ff3fbf14,transparent 50%),radial-gradient(ellipse at 90% 100%,#8dff2e10,transparent 50%),repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 4px),var(--bg2)}
+
+/* cardboard sign */
+.board{background:linear-gradient(160deg,var(--board),var(--board2));color:#1b140c;font-family:'Permanent Marker',cursive;padding:18px 20px;border-radius:4px;box-shadow:0 14px 30px -10px #000,inset 0 0 0 2px #00000014;position:relative}
+.board::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000000a 0 2px,transparent 2px 7px);pointer-events:none;border-radius:4px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:#0b0a0ee8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 24px Anton,sans-serif;letter-spacing:.5px}
+.logo img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold)}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;font-weight:700;font-size:14px;color:var(--mute)}
+.links a:hover{color:var(--green)}
+@media(max-width:860px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font:900 15px Inter,sans-serif;text-transform:uppercase;letter-spacing:.3px;text-decoration:none;color:var(--ink);background:#ffffff10;border:2px solid #ffffff30;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.green{background:var(--green);color:#0b0a0e;border-color:var(--green);box-shadow:0 8px 30px -8px #8dff2e99}
+.btn.pink{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 8px 30px -8px #ff3fbf99}
+.btn.soon{opacity:.5;border-style:dashed;pointer-events:none}
+nav .btn{min-height:40px;padding:0 16px;font-size:13px}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,880px);display:grid;align-items:end;background:#000 url(couch.webp) center 35%/cover no-repeat;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0a0e66 0,#0b0a0e00 25%,#0b0a0e33 50%,#0b0a0ef2 85%,var(--bg)),linear-gradient(90deg,#0b0a0ee6,#0b0a0e00 65%)}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:110px max(5vw,16px) clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(58px,10.5vw,140px);line-height:.86;margin:10px 0 12px}
+.hero h1 span{display:block;color:var(--green);text-shadow:0 0 30px #8dff2e66}
+.hero h1 em{font-style:normal;color:var(--pink);text-shadow:0 0 30px #ff3fbf66}
+.slogan{font-family:'Permanent Marker',cursive;font-size:clamp(20px,2.6vw,28px);margin:0}
+.slogan b{font-weight:400;color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px;max-width:860px}
+.stat{padding:12px 14px;border-radius:12px;background:#0b0a0ecc;backdrop-filter:blur(8px);border:1px solid #ffffff22}
+.stat small{display:block;font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
+.stat strong{font:400 22px/1.1 Anton,sans-serif;letter-spacing:.5px}
+.stat .red{color:var(--red)}
+.balance{animation:flick 3s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}94%{opacity:.3}96%{opacity:1}98%{opacity:.4}}
+@media(max-width:780px){
+  .hero{min-height:0;display:block;background:var(--bg)}
+  .hero::before{content:"";display:block;aspect-ratio:16/9;background:url(couch.webp) center/cover}
+  .hero::after{display:none}.hero .in{padding-top:24px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* tape */
+.tape{background:var(--green);color:#0b0a0e;font:400 24px Anton,sans-serif;letter-spacing:2px;white-space:nowrap;overflow:hidden;padding:9px 0;transform:rotate(-1.5deg);margin:0 -10px;border-block:3px solid #000;position:relative;z-index:3}
+.tape div{display:inline-block;animation:slide 30s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* HQ */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,60px);align-items:center}
+.shot{margin:0;border-radius:16px;overflow:hidden;border:2px solid #ffffff22;box-shadow:0 30px 60px -20px #000,0 0 0 6px #8dff2e14}
+.shot img{display:block;width:100%;height:auto}
+.amen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.amen .board{font-size:17px;line-height:1.25}
+.amen .board:nth-child(odd){transform:rotate(-1.5deg)}.amen .board:nth-child(even){transform:rotate(1.2deg)}
+.amen small{display:block;font-family:Inter,sans-serif;font-weight:900;font-size:11px;text-transform:uppercase;opacity:.65;letter-spacing:.5px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split .shot{order:-1}}
+
+/* hall of poverty */
+.hall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px) rotate(-.5deg);border-color:#8dff2e66}
+.card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.card div{padding:14px 16px 16px}
+.card h3{font-size:22px;margin:0 0 4px}
+.card p{font-size:14px;color:var(--mute);margin:0 0 10px}
+.nw{display:flex;justify-content:space-between;font-size:13px;font-weight:700;border-top:1px dashed #ffffff22;padding-top:8px}
+.nw b{color:var(--red);font-weight:900}
+@media(max-width:960px){.hall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.hall{grid-template-columns:minmax(0,1fr)}}
+
+/* tools */
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:28px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,32px)}
+.tool h3{font-size:32px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.inp{display:flex;align-items:center;gap:8px;background:#0b0a0e;border:2px solid #ffffff22;border-radius:12px;padding:0 14px}
+.inp span{font:400 26px Anton,sans-serif;color:var(--green)}
+.inp input{flex:1;background:none;border:0;color:var(--ink);font:400 30px Anton,sans-serif;padding:10px 0;width:100%}
+.inp input:focus{outline:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.presets button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff2a;background:#ffffff0a;color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.presets button:hover{border-color:var(--green)}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.res div{background:#0b0a0e;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.res small{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.res strong{font:400 28px/1.1 Anton,sans-serif;font-variant-numeric:tabular-nums}
+.res .big{grid-column:1/-1;background:linear-gradient(120deg,#8dff2e22,#8dff2e05);border-color:#8dff2e55}
+.res .big strong{font-size:clamp(36px,5vw,52px);color:var(--green)}
+.verdict{margin:14px 0 0;font-family:'Permanent Marker',cursive;font-size:19px;color:var(--gold)}
+.excuse{min-height:180px;display:grid;place-items:center;text-align:center;font-size:clamp(22px,2.6vw,30px);line-height:1.25;margin:6px 0 18px;transform:rotate(-1deg)}
+.excuse.pop{animation:pop .35s}
+@keyframes pop{0%{transform:rotate(-1deg) scale(.92);opacity:.3}100%{transform:rotate(-1deg) scale(1);opacity:1}}
+.tool .row{margin-top:0}
+@media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:32px;counter-reset:ph}
+.ph{position:relative;padding-top:26px}
+.ph .board{min-height:150px;font-size:20px;line-height:1.2}
+.ph:nth-child(odd) .board{transform:rotate(-2deg)}.ph:nth-child(even) .board{transform:rotate(1.5deg)}
+.ph small{display:block;font-family:Inter,sans-serif;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;opacity:.7}
+.ph .chk{font-family:Inter,system-ui,sans-serif;font-weight:900;display:inline-grid;place-items:center;width:28px;height:28px;border:3px solid #1b140c;margin-top:12px;font-size:20px;color:var(--red);line-height:1}
+.ph::before{counter-increment:ph;content:"0" counter(ph);position:absolute;top:-8px;right:10px;font:400 44px/1 Anton,sans-serif;color:var(--pink);z-index:1;text-shadow:3px 3px 0 #000}
+.loop{margin-top:22px;font-family:'Permanent Marker',cursive;font-size:20px;color:var(--green)}
+@media(max-width:960px){.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.ph:last-child{grid-column:1/-1}}
+@media(max-width:460px){.road{grid-template-columns:minmax(0,1fr)}}
+
+/* buy */
+.ca{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#000;border:2px dashed var(--green);border-radius:14px;padding:14px 14px 14px 20px;margin-top:20px}
+.ca code{flex:1 1 260px;font:700 clamp(14px,1.6vw,17px)/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step b{display:block;font:400 22px Anton,sans-serif;text-transform:uppercase;margin-bottom:4px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.step i{font-style:normal;display:block;margin-top:8px;font-size:13px;color:var(--gold);font-weight:700}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* join */
+.join{position:relative;text-align:center;background:linear-gradient(180deg,var(--bg),#0b0a0ea6 35%,#0b0a0ea6 65%,var(--bg)),url(van.webp) center/cover}
+.join .wrap{display:grid;justify-items:center}
+.join img{width:120px;height:120px;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 40px #ffc83a55;margin-bottom:16px}
+.join p{font-size:18px}
+.join .row{justify-content:center}
+
+footer{padding:32px max(5vw,16px) 48px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
+footer p{margin:0 auto 8px;max-width:84ch}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--green);color:#0b0a0e;font-weight:900;padding:12px 20px;border-radius:999px;transition:transform .25s;z-index:50;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top"><img src="logo.webp" alt="" width="40" height="40">$BROKIE</a>
+  <div class="links">
+    <a href="#hq">HQ</a>
+    <a href="#hall">Hall of Poverty</a>
+    <a href="#tools">Calculator</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#buy">How to buy</a>
+  </div>
+  <a class="btn green" data-link="telegram" href="#">Join the Broke Club</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="in">
+    <div class="tag">est. in an underpass</div>
+    <h1>Broke <span>Billionaires</span></h1>
+    <p class="slogan">Millionaire mindset. <b>Homeless wallet.</b></p>
+    <div class="row">
+      <a class="btn green" data-link="buy" href="#">Buy $BROKIE</a>
+      <a class="btn" data-link="telegram" href="#">Join the Broke Club</a>
+      <a class="btn" href="#tools">Check how broke you are</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Wallet balance</small><strong class="balance red">$0.00</strong></div>
+      <div class="stat"><small>Rent</small><strong class="red">Overdue</strong></div>
+      <div class="stat"><small>Delusion</small><strong class="g">Maximum</strong></div>
+      <div class="stat"><small>Ticker</small><strong class="y">$BROKIE</strong></div>
+    </div>
+  </div>
+</header>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="band" id="hq">
+  <div class="wrap split">
+    <div>
+      <div class="tag">Brokie HQ</div>
+      <h2>Corner office. <span class="p">No office.</span></h2>
+      <p>The crew runs global operations from a burning barrel under the bridge. Doge handles treasury (empty). Pepe handles vision (a Lambo, eventually). The rest handle the ramen.</p>
+      <p>Every great fortune starts somewhere. Ours starts at zero and stays there with pride.</p>
+      <div class="amen">
+        <div class="board"><small>Heating</small>One barrel, slightly on fire</div>
+        <div class="board"><small>Wi-Fi</small>The neighbour's, password "lambo123"</div>
+        <div class="board"><small>Kitchen</small>Ramen. Also ramen.</div>
+        <div class="board"><small>Office hours</small>24/7, nowhere else to go</div>
+      </div>
+    </div>
+    <figure class="shot"><img src="camp.webp" alt="The Broke Billionaires crew at their underpass HQ with cardboard signs" width="1536" height="1024" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band concrete" id="hall">
+  <div class="wrap">
+    <div class="tag">Hall of Poverty</div>
+    <h2>The poorest billionaires <span class="g">alive</span></h2>
+    <p class="muted">Legends of the broke economy. Ranked by how little they have.</p>
+    <div class="hall">
+      <article class="card"><img src="logo.webp" alt="King Pepe opening an empty wallet" width="400" height="400" loading="lazy"><div><h3>King Pepe</h3><p>Wears a crown. Owns nothing else. Founder, CEO and only believer.</p><div class="nw"><span>Net worth</span><b>-$4.20</b></div></div></article>
+      <article class="card"><img src="king.webp" alt="The broke crew posing with cardboard signs" width="1000" height="1000" loading="lazy"><div><h3>The Board</h3><p>Big plans, x100, next gem. Money still pending.</p><div class="nw"><span>Net worth</span><b>1 pizza crust</b></div></div></article>
+      <article class="card"><img src="barrel.webp" alt="The Brokie crew warming up around a burning barrel" width="1000" height="1000" loading="lazy"><div><h3>Barrel Crew</h3><p>Night shift at HQ. Keeping the fire and the dream alive.</p><div class="nw"><span>Net worth</span><b>3 empty cans</b></div></div></article>
+      <article class="card"><img src="van.webp" alt="Brokie chilling in a camping chair in front of a van" width="1536" height="1024" loading="lazy" style="object-position:30% 50%"><div><h3>Van Life Vinny</h3><p>Calls it "nomad lifestyle". The van calls it "home".</p><div class="nw"><span>Net worth</span><b>$0.00</b></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tools">
+  <div class="wrap">
+    <div class="tag">Brokie tools</div>
+    <h2>Run the <span class="p">numbers</span></h2>
+    <div class="tools">
+      <div class="tool">
+        <h3>Brokie calculator</h3>
+        <label for="money">How much money do you have? Be honest.</label>
+        <div class="inp"><span>$</span><input id="money" type="number" inputmode="decimal" min="0" step="0.01" value="7.40"></div>
+        <div class="presets" id="presets">
+          <button type="button" data-v="0">$0</button><button type="button" data-v="3.5">Couch coins</button><button type="button" data-v="20">Payday</button><button type="button" data-v="420">Rent money</button>
+        </div>
+        <div class="res">
+          <div class="big"><small>Instant noodles you can afford</small><strong id="r-ramen">0</strong></div>
+          <div><small>Lambos</small><strong id="r-lambo">0</strong></div>
+          <div><small>Days until rich</small><strong id="r-days">∞</strong></div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+      <div class="tool">
+        <h3>Excuse generator</h3>
+        <p class="muted" style="margin-bottom:6px">Why you are still not a millionaire, scientifically explained.</p>
+        <div class="board excuse" id="excuse" aria-live="polite">Press the button. Blame anything but yourself.</div>
+        <div class="row">
+          <button class="btn pink" id="exBtn" type="button">Generate excuse</button>
+          <a class="btn" id="exShare" href="#" target="_blank" rel="noopener">Post it on X</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band concrete" id="roadmap">
+  <div class="wrap">
+    <div class="tag">Brokie roadmap</div>
+    <h2>The master <span class="g">plan</span></h2>
+    <div class="road">
+      <div class="ph"><div class="board"><small>Phase 1</small>Be broke.<br><span class="chk">✓</span></div></div>
+      <div class="ph"><div class="board"><small>Phase 2</small>Launch a token.<br><span class="chk">✓</span></div></div>
+      <div class="ph"><div class="board"><small>Phase 3</small>Talk about Lambos.<br><span class="chk">✓</span></div></div>
+      <div class="ph"><div class="board"><small>Phase 4</small>Check wallet. Still broke.<br><span class="chk">✓</span></div></div>
+      <div class="ph"><div class="board"><small>Phase 5</small>Repeat.<br><span class="chk">↻</span></div></div>
+    </div>
+    <p class="loop">↻ Roadmap loops forever. That's called sustainability.</p>
+  </div>
+</section>
+
+<section class="band" id="buy">
+  <div class="wrap">
+    <div class="tag">How to buy</div>
+    <h2>Get broke <span class="p">professionally</span></h2>
+    <div class="ca"><code id="caText"></code><button class="btn green" id="copy" type="button">Copy CA</button></div>
+    <div class="steps">
+      <div class="step"><b>Get a wallet</b><p>Phantom or any Solana wallet.</p><i>Free. Finally something you can afford.</i></div>
+      <div class="step"><b>Find SOL</b><p>Buy some SOL and send it to your wallet.</p><i>Check the couch first.</i></div>
+      <div class="step"><b>Copy the CA</b><p>Use the address above. Only this one.</p><i>Fakes are for rich people.</i></div>
+      <div class="step"><b>Buy $BROKIE</b><p>Swap, hold, join the crew.</p><i>Welcome to the barrel.</i></div>
+    </div>
+    <div class="row"><a class="btn green" data-link="buy" href="#">Buy $BROKIE</a><a class="btn" data-link="chart" href="#">Chart</a></div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap">
+    <img src="logo.webp" alt="$BROKIE King Pepe logo" width="400" height="400" loading="lazy">
+    <div class="tag">Join the Broke Club</div>
+    <h2>Zero money. <span class="g">Maximum delusion.</span></h2>
+    <p>Membership is free. It's the only thing we could afford to offer.</p>
+    <div class="row">
+      <a class="btn green" data-link="telegram" href="#">Telegram</a>
+      <a class="btn" data-link="x" href="#">X</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 $BROKIE · Broke Billionaires. A meme coin made for fun, with no intrinsic value and no expectation of financial return. Nothing here is financial advice. The calculator and excuses are jokes. Crypto is risky, only use money you can afford to lose (you probably can't).</p>
+</footer>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+{
+/* ===== EDIT HERE ===== empty value = button shows "soon" */
+const CA = "";
+const CONFIG = {
+  telegram:"",
+  x:"",
+  buy:"",
+  chart:CA ? "https://dexscreener.com/solana/" + CA : ""
+};
+/* ===================== */
+
+document.querySelectorAll('[data-link]').forEach(a=>{
+  const u=CONFIG[a.dataset.link];
+  if(u){a.href=u;a.target="_blank";a.rel="noopener"}
+  else{a.removeAttribute('href');a.classList.add('soon');a.insertAdjacentText('beforeend',' · soon')}
+});
+
+const toast=document.getElementById('toast');let tt;
+const show=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)};
+const caText=document.getElementById('caText'),copy=document.getElementById('copy');
+caText.textContent=CA||"Contract coming soon. Even our CA is broke.";
+if(!CA){copy.classList.add('soon');copy.disabled=true}
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(CA);show('CA copied. Now go buy.')}catch(e){show('Copy failed. Classic.')}});
+
+const T=["ZERO MONEY","MAXIMUM DELUSION","$BROKIE","MILLIONAIRE MINDSET","HOMELESS WALLET","STILL BULLISH","RAMEN FOR DINNER"];
+const m=T.map(x=>x+"  ✦  ").join('');document.getElementById('tape').textContent=m+m+m+m;
+
+/* calculator */
+const RAMEN=0.39, LAMBO=250000;
+const money=document.getElementById('money'),fmt=n=>n.toLocaleString('en-US');
+const verdicts=[[0,"Certified Broke Billionaire. Welcome home."],[1,"That's not money, that's a rumour."],[10,"Ramen buffet tonight. Stay humble."],[100,"Suspiciously rich. Are you a fed?"],[1000,"You're not broke. Get out of our barrel."]];
+function calc(){
+  const v=Math.max(0,parseFloat(money.value)||0);
+  document.getElementById('r-ramen').textContent=fmt(Math.floor(v/RAMEN));
+  document.getElementById('r-lambo').textContent=(v/LAMBO).toFixed(6);
+  document.getElementById('r-days').textContent=v>=1000?"Already rich?":"∞";
+  let t=verdicts[0][1];for(const [min,txt] of verdicts) if(v>=min && (min>0||v===0)) t=txt;
+  document.getElementById('verdict').textContent=t;
+}
+money.addEventListener('input',calc);
+document.getElementById('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b){money.value=b.dataset.v;calc()}});
+calc();
+
+/* excuses */
+const EX=["I was going to buy Bitcoin at $100 but I needed a kebab.","The market is manipulated. Specifically against me.","My wallet is in cold storage. It's under the bridge.","I'm not broke, I'm pre-rich.","I was early. Way too early. To the wrong coin.","I don't sell. I just watch it go to zero with dignity.","My financial advisor is a frog with a cigar.","I spent my rent on gas fees. Worth it.","I was about to make it, then I checked the chart.","Mercury was in retrograde and so was my portfolio.","I bought the dip. Then the dip's dip. Then the dip's dip's dip.","Money can't buy happiness. I tested it. I have neither.","I'm diversified: ramen, more ramen, and hope.","The Lambo is coming. It's just stuck in traffic since 2021.","I didn't lose money. I gave it to whales as a donation.","My stop loss was emotional. It never triggered."];
+let last=-1;const exEl=document.getElementById('excuse'),share=document.getElementById('exShare');
+function setShare(t){share.href="https://x.com/intent/post?text="+encodeURIComponent('"'+t+'" — $BROKIE excuse generator. Zero money. Maximum delusion.')}
+setShare("Millionaire mindset. Homeless wallet.");
+document.getElementById('exBtn').addEventListener('click',()=>{
+  let i;do{i=Math.floor(Math.random()*EX.length)}while(i===last);last=i;
+  exEl.textContent=EX[i];exEl.classList.remove('pop');void exEl.offsetWidth;exEl.classList.add('pop');setShare(EX[i]);
+});
+}
+</script>
+</body>
+</html>
