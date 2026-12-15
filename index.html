@@ -169,6 +169,7 @@ footer p{margin:0 auto 6px;max-width:84ch}
 </style>
 </head>
 <body>
+<div style="position:sticky;top:0;z-index:99;background:#ffc93d;color:#14213d;font:800 14px Nunito,sans-serif;text-align:center;padding:8px">PREVIEW · Frog Jump Meter runs on demo numbers (0 → 25 SOL) · the live site shows it only after the FROGMAS CA is set</div>
 <div id="snow" aria-hidden="true"></div>
 
 <nav>
@@ -289,7 +290,7 @@ footer p{margin:0 auto 6px;max-width:84ch}
 <script>
 {
 /* ===== EDIT HERE ===== empty value = button shows "soon" */
-const CA = "";
+const CA = "DEMO"; // PREVIEW ONLY
 const LAUNCH = Date.UTC(2026, 11, 16, 11, 0, 0); // Wed 16 Dec 2026, 11:00 UTC
 const CONFIG = {
   telegram:"https://t.me/frogmas_sol",
@@ -335,7 +336,10 @@ if(CA){
     try{const r=await fetch(CONFIG.curveApi+'?mint='+encodeURIComponent(CA));if(r.ok){draw(await r.json())}else if(r.status===404){$i('meter').hidden=false;$i('sol').textContent='Waiting for the curve to show up…'}}catch(e){}
     setTimeout(load,20000);
   };
-  load();
+  // PREVIEW ONLY: simulated curve so every stage can be seen
+  const demo=[[0.6,25],[3.1,25],[7.4,25],[12.9,25],[18.6,25],[23.2,25],[25,25]];let k=0;
+  const step=()=>{const [r,t]=demo[k];draw({raised:r,target:t,pct:r/t*100,migrated:false});k=(k+1)%demo.length;setTimeout(step,k===0?6000:3200)};
+  step();
 }
 
 const T=["'TIS THE SEASON TO FROG","NO HYPE, JUST VIBES","LAUNCHING ON MEME FACTORY","$FROGMAS","16 DEC · 11:00 UTC","HOP HOP HOORAY"];
