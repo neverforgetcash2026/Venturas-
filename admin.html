@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OSAS orders</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#f4f1ea;font:15px/1.5 Inter,system-ui,sans-serif;padding:24px}
+h1{font:700 28px Georgia,serif;letter-spacing:.06em;margin:0 0 18px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input{min-height:46px;padding:0 14px;background:#151515;border:1px solid #ffffff33;color:#f4f1ea;font:16px system-ui;min-width:240px}
+button{min-height:46px;padding:0 20px;background:#f4f1ea;color:#050505;border:0;font:800 13px system-ui;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.sum{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.sum div{border:1px solid #ffffff2a;padding:12px 16px}.sum b{display:block;font-size:22px}
+.o{border:1px solid #ffffff22;padding:16px;margin-bottom:12px;background:#0d0d0d}
+.o header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px}
+.o small{color:#9a968e}
+.o ul{margin:8px 0;padding-left:18px}
+.tot{font-weight:800}
+.err{color:#ff8a7a}
+</style>
+</head>
+<body>
+<h1>♛ OSAS orders</h1>
+<form id="f"><input id="k" type="password" placeholder="Admin key" autocomplete="current-password" required><button>Show orders</button></form>
+<div id="out"></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n = v => '₦' + Number(v).toLocaleString('en-NG');
+try { $('k').value = sessionStorage.getItem('osasKey') || ''; } catch (e) {}
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const key = $('k').value.trim(); try { sessionStorage.setItem('osasKey', key); } catch (e) {}
+  $('out').textContent = 'Loading…';
+  let j; try { const r = await fetch('/api/orders', { headers:{ 'x-admin-key':key } }); j = await r.json(); } catch (e) { j = { ok:false, error:'network' }; }
+  if (!j.ok) { $('out').innerHTML = `<p class="err">${j.error === 'unauthorized' ? 'Wrong key.' : 'Could not load orders (' + esc(j.error) + ').'}</p>`; return; }
+  const total = j.orders.reduce((s, o) => s + (o.total ? o.total.ngn : 0), 0);
+  $('out').innerHTML = `<div class="sum"><div><small>Orders</small><b>${j.count}</b></div><div><small>Value (shown)</small><b>${n(total)}</b></div><div><small>Signature list</small><b>${(j.subscribers || []).length}</b></div></div>` +
+    (j.orders.length ? j.orders.map(o => `<div class="o"><header><b>${esc(o.id)}</b><small>${esc(new Date(o.at).toLocaleString())}</small></header>
+    <div>👤 ${esc(o.customer.name)} · ✉️ <a href="mailto:${esc(o.customer.email)}">${esc(o.customer.email)}</a> · 📞 ${esc(o.customer.phone)}</div>
+    <div><small>📍 ${esc(o.customer.address)}</small></div>
+    <ul>${o.items.map(i => `<li>${esc(i.name)} · ${esc(i.piece)} · ${esc(i.size)} × ${i.qty} ${i.ngn != null ? '= ' + n(i.ngn) + ' / $' + i.usd : '(price to confirm)'}</li>`).join('')}</ul>
+    <div class="tot">Total ${n(o.total.ngn)} / $${o.total.usd}${o.priceToConfirm ? ' + Signature to confirm' : ''}</div></div>`).join('') : '<p>No orders yet.</p>') + ((j.subscribers || []).length ? `<h2 style="font:700 20px Georgia,serif;margin:28px 0 10px">Signature launch list</h2><p style="word-break:break-all">${j.subscribers.map(esc).join(', ')}</p>` : '');
+};
+}
+</script>
+</body>
+</html>
